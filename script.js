@@ -166,7 +166,7 @@ const CONTACT_EMAIL = 'qandeelqudsia@gmail.com';
 // Web3Forms sends the message to your inbox. Get a free access key at
 // https://web3forms.com (enter qandeelqudsia@gmail.com) and paste it below.
 const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
-const WEB3FORMS_KEY = 'PASTE_YOUR_ACCESS_KEY_HERE';
+const WEB3FORMS_KEY = '5ab536d5-b30f-4b0c-8243-28bac39718c9';
 
 if (contactForm) {
   const nameInput = contactForm.querySelector('#contact-name');
@@ -218,6 +218,11 @@ if (contactForm) {
 
     if (nameMessage || emailMessage || messageMessage) return;
 
+    if (WEB3FORMS_KEY.startsWith('PASTE')) {
+      setFormStatus('Setup missing: paste your Web3Forms access key into script.js.', 'error');
+      return;
+    }
+
     submitButton.disabled = true;
     setFormStatus('Sending your message...', '');
 
@@ -244,8 +249,9 @@ if (contactForm) {
       window.location.href = 'thank-you.html';
       return;
     } catch (error) {
-      setFormStatus('Could not send it right now. Opening your email app instead.', 'error');
-      openEmailApp(name, message);
+      console.error('Contact form error:', error);
+      setFormStatus(`Could not send (${error.message}). Opening your email app instead...`, 'error');
+      setTimeout(() => openEmailApp(name, message), 3500);
     } finally {
       submitButton.disabled = false;
     }
