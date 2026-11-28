@@ -163,8 +163,10 @@ window.addEventListener('resize', () => {
 // form-to-email service), so visitors do not need an email app. If sending
 // fails, the form falls back to opening the visitor's email app.
 const CONTACT_EMAIL = 'qandeelqudsia@gmail.com';
-// Cloudflare Worker that checks the Turnstile token, then forwards the message.
-const FORM_ENDPOINT = 'https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev';
+// Web3Forms sends the message to your inbox. Get a free access key at
+// https://web3forms.com (enter qandeelqudsia@gmail.com) and paste it below.
+const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
+const WEB3FORMS_KEY = 'PASTE_YOUR_ACCESS_KEY_HERE';
 
 if (contactForm) {
   const nameInput = contactForm.querySelector('#contact-name');
@@ -216,14 +218,6 @@ if (contactForm) {
 
     if (nameMessage || emailMessage || messageMessage) return;
 
-    // Cloudflare Turnstile spam check
-    const tokenField = contactForm.querySelector('[name="cf-turnstile-response"]');
-    const token = tokenField ? tokenField.value : '';
-    const captchaError = contactForm.querySelector('#contact-captcha-error');
-    captchaError.textContent = token ? '' : 'Please complete the spam check.';
-    captchaError.hidden = Boolean(token);
-    if (!token) return;
-
     submitButton.disabled = true;
     setFormStatus('Sending your message...', '');
 
@@ -231,7 +225,14 @@ if (contactForm) {
       const response = await fetch(FORM_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ name, email, message, token })
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `Portfolio message from ${name}`,
+          from_name: 'Portfolio website',
+          name,
+          email,
+          message
+        })
       });
       const result = await response.json().catch(() => ({}));
 
@@ -243,7 +244,6 @@ if (contactForm) {
       window.location.href = 'thank-you.html';
       return;
     } catch (error) {
-      if (window.turnstile) window.turnstile.reset();
       setFormStatus('Could not send it right now. Opening your email app instead.', 'error');
       openEmailApp(name, message);
     } finally {
