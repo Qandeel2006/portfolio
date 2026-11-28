@@ -2822,3 +2822,18 @@ input[type="text"], input[type="email"], textarea { cursor:text; }
   .hero-mascot { width:min(80%,20rem); }
   .not-found-main .hero-mascot { width:min(75%,18rem); }
 }
+
+/* Certificates: any picture shape (tall or wide) fits inside its frame */
+.edu-certs .certificate-card > a {
+  position:relative;
+  overflow:hidden;
+  min-height:0;
+}
+.edu-certs .certificate-card img {
+  position:absolute;
+  inset:.5rem;
+  width:calc(100% - 1rem);
+  height:calc(100% - 1rem);
+  max-height:none;
+  object-fit:contain;
+}
