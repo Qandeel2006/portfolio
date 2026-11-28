@@ -2837,3 +2837,10 @@ input[type="text"], input[type="email"], textarea { cursor:text; }
   max-height:none;
   object-fit:contain;
 }
+
+/* Dark theme: readable contact form text */
+body.dark-theme .contact-form label { color:var(--text); }
+body.dark-theme .form-status { color:var(--text); }
+body.dark-theme .form-error,
+body.dark-theme .form-status.is-error { color:#ff9fb2; }
+body.dark-theme .form-status.is-success { color:#8fe0b4; }
